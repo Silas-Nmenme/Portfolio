@@ -1,1638 +1,193 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Silas O. Nmenme - Backend Web Developer Portfolio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Silas Onyekachi Nmenme | Software Engineer & Backend Technical Lead</title>
+    <meta name="description" content="Portfolio of Silas Onyekachi Nmenme, a backend-focused software engineer and product builder experienced in Node.js, APIs, MongoDB, and full-stack product development.">
+    <meta name="theme-color" content="#0b1020">
+    <meta property="og:title" content="Silas Onyekachi Nmenme | Software Engineer">
+    <meta property="og:description" content="Backend engineering, product development, and technical leadership.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="asset/headshot.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes glowPulse {
-            0%, 100% {
-                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            }
-            50% {
-                box-shadow: 0 0 20px rgba(20, 101, 221, 0.6);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        @keyframes rotateGradient {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        @keyframes glow {
-            0%, 100% {
-                text-shadow: 0 0 10px rgba(20, 101, 221, 0.5);
-            }
-            50% {
-                text-shadow: 0 0 20px rgba(20, 101, 221, 0.8);
-            }
-        }
-
-        @keyframes bounceIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.3);
-            }
-            50% {
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        @keyframes shimmer {
-            0% {
-                background-position: -1000px 0;
-            }
-            100% {
-                background-position: 1000px 0;
-            }
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        .navbar {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            animation: slideInRight 0.6s ease;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #1465dd 0%, #06000f 100%);
-            background-size: 200% 200%;
-            animation: rotateGradient 15s ease infinite;
-            color: white;
-            padding: 120px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 20% 50%, rgba(20, 101, 221, 0.1) 0%, transparent 50%);
-            animation: float 6s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        .hero .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        .profile-img {
-            width: 250px;
-            height: 250px;
-            object-fit: cover;
-            object-position: center top;
-            border-radius: 50%;
-            border: 10px solid white;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            animation: bounceIn 0.8s ease-out;
-        }
-
-        .hero h1 {
-            animation: slideInRight 0.8s ease 0.2s backwards;
-            font-size: 3.5rem;
-            letter-spacing: 2px;
-        }
-
-        .hero h3 {
-            animation: slideInRight 0.8s ease 0.4s backwards;
-            animation-fill-mode: both;
-            font-weight: 600;
-            color: #4da3ff;
-            text-shadow: 0 0 10px rgba(77, 163, 255, 0.5);
-        }
-
-        .hero p {
-            animation: slideInRight 0.8s ease 0.6s backwards;
-            animation-fill-mode: both;
-        }
-
-        .section-title {
-            color: #0d6efd;
-            font-weight: bold;
-            margin-bottom: 40px;
-            animation: fadeInUp 0.8s ease;
-            text-shadow: 0 0 15px rgba(13, 110, 253, 0.3);
-            letter-spacing: 1px;
-        }
-
-        .project-card {
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            border: 2px solid transparent;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            animation: fadeInUp 0.6s ease backwards;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .col-md-3:nth-child(1) .project-card { animation-delay: 0.1s; }
-        .col-md-3:nth-child(2) .project-card { animation-delay: 0.2s; }
-        .col-md-3:nth-child(3) .project-card { animation-delay: 0.3s; }
-        .col-md-3:nth-child(4) .project-card { animation-delay: 0.4s; }
-        .col-md-3:nth-child(5) .project-card { animation-delay: 0.5s; }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.6s;
-            z-index: 1;
-        }
-
-        .project-card:hover::before {
-            left: 100%;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 40px rgba(20, 101, 221, 0.3);
-            border-color: #0d6efd;
-        }
-
-        .project-card .card-img-top {
-            height: 200px;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .project-card:hover .card-img-top {
-            transform: scale(1.1);
-        }
-
-        .project-card .card-body {
-            transition: all 0.3s ease;
-        }
-
-        .project-card .btn {
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover .btn {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
-        }
-
-        .contact-links a {
-            margin: 10px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease backwards;
-            position: relative;
-        }
-
-        .contact-links a:nth-child(1) { animation-delay: 0.8s; }
-        .contact-links a:nth-child(2) { animation-delay: 0.9s; }
-        .contact-links a:nth-child(3) { animation-delay: 1s; }
-        .contact-links a:nth-child(4) { animation-delay: 1.1s; }
-
-        .contact-links i {
-            font-size: 1.5rem;
-            color: #0d6efd;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .contact-links a:hover i {
-            color: #4da3ff;
-            transform: scale(1.3) rotateZ(15deg);
-            text-shadow: 0 0 15px rgba(77, 163, 255, 0.8);
-        }
-
-        footer {
-            background-color: #f8f9fa;
-            padding: 40px 0;
-            margin-top: 60px;
-            animation: slideInLeft 0.6s ease;
-        }
-
-        section {
-            animation: fadeInUp 0.8s ease;
-        }
-
-        .btn-primary {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(255,255,255,0.3);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .btn-primary:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .btn-outline-primary {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-outline-primary::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #0d6efd;
-            transition: width 0.3s ease;
-        }
-
-        .btn-outline-primary:hover::after {
-            width: 100%;
-        }
-
-        .about-section {
-            animation: fadeInUp 0.8s ease 0.2s backwards;
-        }
-
-        h2 {
-            position: relative;
-            display: inline-block;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-        }
-
-        /* Ensure good contrast in dark mode */
-        body.dark-mode {
-            background-color: #0d1117;
-            color: #e9ecef;
-            line-height: 1.6;
-        }
-
-        body.dark-mode ::selection {
-            background-color: #58a6ff;
-            color: #0d1117;
-        }
-
-        body.dark-mode ::-moz-selection {
-            background-color: #58a6ff;
-            color: #0d1117;
-        }
-
-        body.dark-mode .navbar {
-            background-color: #161b22 !important;
-            border-bottom: 1px solid #30363d;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .navbar .navbar-brand {
-            color: #58a6ff !important;
-        }
-
-        body.dark-mode .navbar .nav-link {
-            color: #c9d1d9 !important;
-        }
-
-        body.dark-mode .navbar .nav-link:hover {
-            color: #58a6ff !important;
-        }
-
-        body.dark-mode .bg-light {
-            background-color: #161b22 !important;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .hero {
-            background: linear-gradient(135deg, #0a0f1a 0%, #000000 100%);
-            color: #e9ecef;
-        }
-
-        body.dark-mode .hero h1 {
-            color: #ffffff;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-        }
-
-        body.dark-mode .hero p {
-            color: #e9ecef;
-        }
-
-        body.dark-mode .hero .contact-links a {
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .hero .contact-links a:hover i {
-            color: #79c0ff;
-            text-shadow: 0 0 15px rgba(121, 192, 255, 0.8);
-        }
-
-        body.dark-mode .section-title {
-            color: #58a6ff;
-            text-shadow: 0 0 15px rgba(88, 166, 255, 0.3);
-        }
-
-        body.dark-mode .card {
-            background-color: #161b22;
-            border-color: #30363d;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .project-card:hover {
-            border-color: #79c0ff;
-            box-shadow: 0 15px 40px rgba(88, 166, 255, 0.2);
-        }
-
-        body.dark-mode .service-card {
-            background-color: #161b22;
-            border: 1px solid #30363d;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .service-card:hover {
-            box-shadow: 0 15px 40px rgba(88, 166, 255, 0.2);
-        }
-
-        body.dark-mode .testimonial-card {
-            background-color: #161b22;
-            border-color: #30363d;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .certificate-card {
-            background: linear-gradient(135deg, #161b22 0%, #1f2937 100%);
-            border-left-color: #58a6ff;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .faq-item {
-            background-color: #161b22;
-            border-color: #30363d;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .faq-answer {
-            background-color: #0d1117;
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .stat-number {
-            color: #79c0ff;
-            text-shadow: 0 0 20px rgba(121, 192, 255, 0.5);
-        }
-
-        body.dark-mode .stat-label {
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .skill-tag {
-            background: linear-gradient(135deg, #58a6ff 0%, #1f6feb 100%);
-            box-shadow: 0 4px 15px rgba(88, 166, 255, 0.2);
-        }
-
-        body.dark-mode .service-icon {
-            color: #58a6ff;
-        }
-
-        body.dark-mode .service-card:hover .service-icon {
-            color: #79c0ff;
-            text-shadow: 0 0 15px rgba(121, 192, 255, 0.8);
-        }
-
-        body.dark-mode .certificate-icon {
-            color: #58a6ff;
-        }
-
-        body.dark-mode .stars {
-            color: #d29922;
-        }
-
-        body.dark-mode .testimonial-author {
-            color: #58a6ff;
-        }
-
-        body.dark-mode .skill-category h5 {
-            color: #58a6ff;
-        }
-
-        body.dark-mode .contact-links a {
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .contact-links a:hover i {
-            color: #79c0ff;
-            text-shadow: 0 0 15px rgba(121, 192, 255, 0.8);
-        }
-
-        body.dark-mode .newsletter-form input {
-            background-color: #161b22;
-            border-color: #30363d;
-            color: #e9ecef;
-        }
-
-        body.dark-mode .newsletter-form input::placeholder {
-            color: #8b949e;
-        }
-
-        body.dark-mode .filter-btn {
-            background-color: #161b22;
-            border-color: #30363d;
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .filter-btn.active,
-        body.dark-mode .filter-btn:hover {
-            background-color: #58a6ff;
-            border-color: #58a6ff;
-            color: #0d1117;
-        }
-
-        body.dark-mode footer {
-            background-color: #161b22 !important;
-            border-top: 1px solid #30363d;
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .cta-section {
-            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
-        }
-
-        body.dark-mode .btn-outline-primary {
-            border-color: #58a6ff;
-            color: #58a6ff;
-        }
-
-        body.dark-mode .btn-outline-primary:hover {
-            background-color: #58a6ff;
-            border-color: #58a6ff;
-            color: #0d1117;
-        }
-
-        body.dark-mode .text-muted {
-            color: #8b949e !important;
-        }
-
-        body.dark-mode p {
-            color: #c9d1d9;
-        }
-
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 {
-            color: #e9ecef;
-        }
-
-        body.dark-mode .lead {
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .card-text {
-            color: #c9d1d9;
-        }
-
-        body.dark-mode .btn-success {
-            background-color: #238636;
-            border-color: #238636;
-        }
-
-        body.dark-mode .btn-success:hover {
-            background-color: #2ea043;
-            border-color: #2ea043;
-        }
-
-        /* Dark Mode Toggle Button */
-        #themeToggle {
-            background: transparent;
-            border: 2px solid #0d6efd;
-            color: #0d6efd;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            margin-left: 10px;
-            cursor: pointer;
-        }
-
-        #themeToggle:hover {
-            background-color: #0d6efd;
-            color: white;
-            transform: scale(1.1);
-            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
-        }
-
-        body.dark-mode #themeToggle {
-            border-color: #58a6ff;
-            color: #58a6ff;
-        }
-
-        body.dark-mode #themeToggle:hover {
-            background-color: #58a6ff;
-            color: #0d1117;
-            box-shadow: 0 4px 15px rgba(88, 166, 255, 0.4);
-        }
-
-        /* Stats Counter Styles */
-        .stats-container {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 30px;
-            animation: fadeInUp 0.8s ease;
-        }
-
-        .stat-card {
-            text-align: center;
-            padding: 30px;
-            animation: bounceIn 0.8s ease backwards;
-        }
-
-        .stat-card:nth-child(1) { animation-delay: 0.1s; }
-        .stat-card:nth-child(2) { animation-delay: 0.2s; }
-        .stat-card:nth-child(3) { animation-delay: 0.3s; }
-        .stat-card:nth-child(4) { animation-delay: 0.4s; }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 900;
-            color: #0d6efd;
-            text-shadow: 0 0 20px rgba(13, 110, 253, 0.5);
-        }
-
-        .stat-label {
-            font-size: 1.2rem;
-            color: #666;
-            margin-top: 10px;
-            font-weight: 600;
-        }
-
-        /* Skills Section Styles */
-        .skill-category {
-            margin-bottom: 30px;
-            animation: fadeInUp 0.6s ease backwards;
-        }
-
-        .skill-category h5 {
-            color: #0d6efd;
-            font-weight: 700;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-tag {
-            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-tag::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255,255,255,0.3);
-            transition: left 0.3s ease;
-        }
-
-        .skill-tag:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.5);
-        }
-
-        .skill-tag:hover::before {
-            left: 100%;
-        }
-
-        /* Services Section Styles */
-        .service-card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            animation: fadeInUp 0.6s ease backwards;
-        }
-
-        .service-card:nth-child(1) { animation-delay: 0.1s; }
-        .service-card:nth-child(2) { animation-delay: 0.2s; }
-        .service-card:nth-child(3) { animation-delay: 0.3s; }
-        .service-card:nth-child(4) { animation-delay: 0.4s; }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(20, 101, 221, 0.3);
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            color: #0d6efd;
-            margin-bottom: 15px;
-            display: inline-block;
-            transition: all 0.3s ease;
-        }
-
-        .service-card:hover .service-icon {
-            transform: scale(1.2) rotateY(360deg);
-            color: #4da3ff;
-            text-shadow: 0 0 15px rgba(77, 163, 255, 0.8);
-        }
-
-        /* Back to Top Button */
-        #backToTop {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
-            animation: slideInRight 0.3s ease;
-        }
-
-        #backToTop:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.6);
-        }
-
-        /* Certificate Styles */
-        .certificate-card {
-            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease backwards;
-            border-left: 4px solid #0d6efd;
-        }
-
-        .certificate-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.2);
-        }
-
-        .certificate-icon {
-            font-size: 2rem;
-            color: #0d6efd;
-            margin-bottom: 10px;
-        }
-
-        /* FAQ Styles */
-        .faq-item {
-            background: white;
-            border: 2px solid transparent;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease backwards;
-        }
-
-        .faq-item:nth-child(1) { animation-delay: 0.1s; }
-        .faq-item:nth-child(2) { animation-delay: 0.2s; }
-        .faq-item:nth-child(3) { animation-delay: 0.3s; }
-        .faq-item:nth-child(4) { animation-delay: 0.4s; }
-
-        .faq-question {
-            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
-            color: white;
-            padding: 15px 20px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .faq-question:hover {
-            background: linear-gradient(135deg, #0a58ca 0%, #0d6efd 100%);
-            padding-left: 25px;
-        }
-
-        .faq-icon {
-            transition: transform 0.3s ease;
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(180deg);
-        }
-
-        .faq-answer {
-            padding: 20px;
-            background: #f8f9fa;
-            color: #333;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 300px;
-        }
-
-        /* Newsletter Styles */
-        .newsletter-form {
-            display: flex;
-            gap: 10px;
-            max-width: 500px;
-            margin: 20px auto;
-            animation: fadeInUp 0.8s ease 0.2s backwards;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            padding: 12px 15px;
-            border: 2px solid #0d6efd;
-            border-radius: 5px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .newsletter-form input:focus {
-            outline: none;
-            box-shadow: 0 0 15px rgba(13, 110, 253, 0.3);
-        }
-
-        .newsletter-form button {
-            padding: 12px 25px;
-            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .newsletter-form button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
-        }
-
-        /* Loading Animation */
-        .loader {
-            border: 4px solid rgba(13, 110, 253, 0.1);
-            border-top: 4px solid #0d6efd;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Testimonials */
-        .testimonial-card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease backwards;
-            position: relative;
-            border-left: 5px solid #0d6efd;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.2);
-        }
-
-        .stars {
-            color: #ffc107;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: #0d6efd;
-            margin-top: 15px;
-        }
-
-        /* Project Filter */
-        .filter-buttons {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 30px;
-            animation: fadeInUp 0.6s ease;
-        }
-
-        .filter-btn {
-            padding: 8px 16px;
-            border: 2px solid #0d6efd;
-            background: white;
-            color: #0d6efd;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-        }
-
-        .filter-btn.active,
-        .filter-btn:hover {
-            background: #0d6efd;
-            color: white;
-        }
-
-        /* CTA Buttons */
-        .cta-section {
-            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
-            color: white;
-            padding: 50px 20px;
-            text-align: center;
-            border-radius: 10px;
-            animation: fadeInUp 0.8s ease;
-            margin: 40px 0;
-        }
-
-        .cta-section h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-        }
-
-        .cta-section .btn {
-            padding: 12px 30px;
-            font-size: 1rem;
-            margin: 10px;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#home">Silas O. Nmenme</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#stats">Stats</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                    <li class="nav-item d-flex align-items-center"><button class="btn btn-sm" id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button></li>
-                </ul>
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="container nav-inner">
+            <a class="brand" href="#home">Silas<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div style="display:flex;gap:8px">
+                <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode"><i class="fas fa-moon"></i></button>
+                <button class="icon-button menu-button" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6 text-center mb-4 mb-lg-0">
-                <img src="asset/headshot.png" alt="Silas O. Nmenme - Backend Web Developer" class="profile-img img-fluid">
-            </div>
-            <div class="col-lg-6">
-                <h1 class="display-4 fw-bold mb-3">Silas O. Nmenme</h1>
-                <h3 class="mb-4">Backend Web Developer</h3>
-                <p class="lead mb-4">I’m a backend web developer with strong experience in building scalable and secure RESTful APIs using Node.js, Express, and MongoDB also using Render to deploy.</p>
-                <div class="contact-links">
-                    <a href="https://www.linkedin.com/in/silas-onyekachi-572a4a179" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Connect on LinkedIn">
-                        <i class="fab fa-linkedin" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://wa.me/+2348107586167" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Message on WhatsApp">
-                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    </a>
-                    <a href="mailto:silasonyekachi15@gmail.com" title="Email" aria-label="Send Email">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/Silas-Nmenme" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="View GitHub Profile">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-5 bg-light">
-        <div class="container">
-            <h2 class="section-title text-center">About Me</h2>
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <p class="lead text-center">As a dedicated backend web developer, I specialize in crafting robust, scalable applications that power seamless user experiences. With expertise in Node.js, Express, and MongoDB, I focus on creating secure RESTful APIs and deploying them efficiently on platforms like Render. My passion for clean code and performance optimization drives me to deliver high-quality solutions for modern web challenges. I can help you transform your ideas into reliable backend systems that handle complex data processing, user authentication, and integrations with third-party services. You need a skilled backend developer like me to ensure your applications are secure, efficient, and ready for growth without the headaches of server crashes, slow response times, or security vulnerabilities. I improve scalability by designing architectures that effortlessly handle increasing user loads, implementing caching strategies, database optimizations, and cloud deployments that scale with your business. From initial planning and development to ongoing maintenance and updates, I provide end-to-end support to keep your projects running smoothly and competitively in today's fast-paced digital landscape.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Statistics Section -->
-    <section id="stats" class="py-5">
-        <div class="container">
-            <h2 class="section-title text-center">My Impact</h2>
-            <div class="stats-container">
-                <div class="stat-card">
-                    <div class="stat-number" data-target="5">0</div>
-                    <div class="stat-label">Projects Completed</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="5">0</div>
-                    <div class="stat-label">Happy Clients</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="2">0</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="128">0</div>
-                    <div class="stat-label">GitHub Commits</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-5 bg-light">
-        <div class="container">
-            <h2 class="section-title text-center">Skills & Technologies</h2>
-            <div class="row">
-                <div class="col-lg-10 mx-auto">
-                    <div class="skill-category">
-                        <h5><i class="fas fa-server"></i> Backend Development</h5>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Node.js</span>
-                            <span class="skill-tag">Express</span>
-                            <span class="skill-tag">RESTful APIs</span>
-                            <span class="skill-tag">Authentication</span>
-                            <span class="skill-tag">Middleware</span>
-                        </div>
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div>
+                    <div class="status"><span class="status-dot"></span>Available for engineering & collaboration</div>
+                    <h1>I build products from the <span>backend up.</span></h1>
+                    <p class="hero-lead">Software engineer, backend technical lead, and startup founder. I turn product ideas into secure APIs, reliable systems, and complete software products.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projects">Explore My Work <i class="fas fa-arrow-right"></i></a>
+                        <a class="btn btn-secondary" href="https://drive.google.com/file/d/17P4al5YrFI2EKqB8WkDCBnRt6lXOIFXN/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-lines"></i> View Resume</a>
+                        <a class="btn btn-secondary" href="#contact">Let's Connect</a>
                     </div>
-                    <div class="skill-category">
-                        <h5><i class="fas fa-database"></i> Database & ORM</h5>
-                        <div class="skill-tags">
-                            <span class="skill-tag">MongoDB</span>
-                            <span class="skill-tag">Mongoose</span>
-                            <span class="skill-tag">Data Modeling</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h5><i class="fas fa-code"></i> Languages</h5>
-                        <div class="skill-tags">
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS3</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h5><i class="fas fa-cloud"></i> Tools & Platforms</h5>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Render</span>
-                            <span class="skill-tag">Netlify</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">GitHub</span>
-                            <span class="skill-tag">Postman</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h5><i class="fas fa-plug"></i> Integrations & Payment</h5>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Flutterwave</span>
-                            <span class="skill-tag">JWT</span>
-                            <span class="skill-tag">Email Services</span>
-                            <span class="skill-tag">Third-party APIs</span>
-                        </div>
+                </div>
+                <div class="hero-visual" aria-label="Professional portrait and builder identity visual">
+                    <div class="portrait-ring"><img src="asset/headshot.png" alt="Silas Onyekachi Nmenme"></div>
+                    <div class="builder-card" aria-hidden="true">
+                        <strong><i class="fas fa-code"></i> Product builder</strong>
+                        <div class="code-lines"><span></span><span></span><span></span></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-5">
-        <div class="container">
-            <h2 class="section-title text-center">Recent Projects</h2>
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="nodejs">Node.js</button>
-                <button class="filter-btn" data-filter="mongodb">MongoDB</button>
-                <button class="filter-btn" data-filter="payment">Payment Integration</button>
-            </div>
-                <div class="row">
-                <div class="col-md-3 mb-4 project-item" data-category="nodejs mongodb">
-                    <div class="card project-card h-100">
-                        <img src="asset/kynda.png" class="card-img-top" alt="Kynda Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">Kynda</h5>
-                            <p class="card-text flex-grow-1">Collaborated with a team to implement the student's onboarding process and dashboard flow for this educational platform.</p>
-                            <a href="https://kynda.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-auto">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4 project-item" data-category="nodejs payment mongodb">
-                    <div class="card project-card h-100">
-                        <img src="asset/silasrentals.png" class="card-img-top" alt="Silas Car Rentals Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">Silas Car Rentals</h5>
-                            <p class="card-text flex-grow-1">Developed a full-stack car rental website integrated with a demo payment system using Flutterwave for secure transactions.</p>
-                            <a href="https://silascarrentals.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-auto">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4 project-item" data-category="nodejs mongodb">
-                    <div class="card project-card h-100">
-                        <img src="asset/silasschool.png" class="card-img-top" alt="Bethel College Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">Bethel College</h5>
-                            <p class="card-text flex-grow-1">Building an ongoing full-stack school management API system to streamline administrative tasks and data handling.</p>
-                            <a href="https://bethelcollege.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-auto">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4 project-item" data-category="nodejs payment mongodb">
-                    <div class="card project-card h-100">
-                        <img src="asset/userpay.png" class="card-img-top" alt="UserPay Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">UserPay</h5>
-                            <p class="card-text flex-grow-1">UserPay reimagines digital wallets with username-based payments. Transfer money instantly without memorizing account numbers or dealing with complex banking systems.</p>
-                            <a href="https://userpay.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-auto">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4 project-item" data-category="nodejs payment mongodb">
-                    <div class="card project-card h-100">
-                        <img src="asset/bellefful.png" class="card-img-top" alt="Belleful Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">Belleful</h5>
-                            <p class="card-text flex-grow-1">A food delivery platform offering delicious meals with seamless ordering and payment integration for a convenient dining experience.</p>
-                            <a href="https://bellefulchop.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-auto">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4 project-item" data-category="nodejs payment mongodb">
-                    <div class="card project-card h-100">
-                        <img src="asset/book me event.png" class="card-img-top" alt="BookMe Event Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">BookMe Event</h5>
-                            <p class="card-text flex-grow-1">A streamlined event booking experience with MongoDB-backed data management and payment integration to confirm reservations smoothly.</p>
-                            <a href="https://bookmeevent.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-auto">View Project</a>
-                        </div>
+        <section class="section" id="about">
+            <div class="container about-grid reveal">
+                <div><div class="eyebrow">About</div><h2>Engineering ownership, beyond implementation.</h2></div>
+                <div class="about-copy">
+                    <p>I design and build software with a focus on dependable backend systems and practical product outcomes.</p>
+                    <p>My work spans REST API development, database design, integrations, authentication, and end-to-end application delivery. I have also founded and led a product initiative, where I took responsibility for technical direction—not only assigned coding tasks.</p>
+                    <div class="principles">
+                        <div class="principle"><strong>Own the outcome</strong><span>From idea to implementation.</span></div>
+                        <div class="principle"><strong>Lead through clarity</strong><span>Practical decisions and direction.</span></div>
+                        <div class="principle"><strong>Build for reliability</strong><span>Secure, maintainable systems.</span></div>
                     </div>
                 </div>
             </div>
-            <div class="text-center mt-4">
-                <a href="https://github.com/Silas-Nmenme" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">View More on GitHub</a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-5 bg-light">
-        <div class="container">
-            <h2 class="section-title text-center">Services I Offer</h2>
-            <div class="row">
-                <div class="col-md-6 col-lg-3 mb-4">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fas fa-cube"></i></div>
-                        <h5>API Development</h5>
-                        <p>Build robust and scalable RESTful APIs with Node.js and Express that handle complex business logic efficiently.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 mb-4">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fas fa-database"></i></div>
-                        <h5>Database Design</h5>
-                        <p>Design and optimize databases with MongoDB, MySQL, and PostgreSQL for optimal performance and scalability.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 mb-4">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fas fa-rocket"></i></div>
-                        <h5>Performance Optimization</h5>
-                        <p>Optimize your applications for speed and efficiency with caching strategies and database query optimization.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3 mb-4">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fas fa-cloud-upload"></i></div>
-                        <h5>Deployment & DevOps</h5>
-                        <p>Deploy your applications on Render, Netlify, and other platforms with CI/CD pipelines and Docker containers.</p>
-                    </div>
+        <section class="section section-alt" id="skills">
+            <div class="container">
+                <div class="section-heading reveal"><div class="eyebrow">Technical expertise</div><h2>Skills organized around how products get built.</h2></div>
+                <div class="skills-grid">
+                    <article class="skill-card reveal"><i class="fas fa-server"></i><h3>Backend Engineering</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST APIs</span><span class="tag">Authentication</span><span class="tag">Middleware</span></div></article>
+                    <article class="skill-card reveal"><i class="fas fa-database"></i><h3>Database & Data</h3><div class="tags"><span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">Data Modeling</span><span class="tag">Query Design</span></div></article>
+                    <article class="skill-card reveal"><i class="fas fa-window-maximize"></i><h3>Frontend Development</h3><div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive UI</span></div></article>
+                    <article class="skill-card reveal"><i class="fas fa-plug"></i><h3>API & Integrations</h3><div class="tags"><span class="tag">Third-party APIs</span><span class="tag">JWT</span><span class="tag">Flutterwave</span><span class="tag">Email Services</span></div></article>
+                    <article class="skill-card reveal"><i class="fas fa-sitemap"></i><h3>Architecture & Delivery</h3><div class="tags"><span class="tag">System Design</span><span class="tag">Full-stack Delivery</span><span class="tag">Technical Ownership</span></div></article>
+                    <article class="skill-card reveal"><i class="fas fa-cloud"></i><h3>Tools & Infrastructure</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Postman</span><span class="tag">Render</span><span class="tag">Netlify</span></div></article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Resume Section -->
-    <section id="resume" class="py-5 bg-light">
-        <div class="container text-center">
-            <h2 class="section-title">Resume & Experience</h2>
-            <p class="lead mb-4">Download or view my professional resume to learn more about my experience and skills.</p>
-            <a href="https://drive.google.com/file/d/17P4al5YrFI2EKqB8WkDCBnRt6lXOIFXN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg"><i class="fas fa-download"></i> View Resume</a>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="py-5">
-        <div class="container">
-            <h2 class="section-title text-center">Client Testimonials</h2>
-            <div class="row">
-                <div class="col-md-6 mb-4">
-                    <div class="testimonial-card">
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <p>"Silas delivered an exceptional backend system for our educational platform. His expertise in API development and database design was instrumental in our success."</p>
-                        <div class="testimonial-author">- Kynda Team</div>
-                    </div>
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-heading reveal"><div class="eyebrow">Selected work</div><h2>Products built with ownership and purpose.</h2><p>Featured case studies pair entrepreneurial responsibility with real technical implementation.</p></div>
+                <div class="filter-bar reveal" aria-label="Project filters">
+                    <button class="filter-button active" type="button" data-filter="all">All</button>
+                    <button class="filter-button" type="button" data-filter="backend">Backend</button>
+                    <button class="filter-button" type="button" data-filter="ecommerce">E-commerce</button>
+                    <button class="filter-button" type="button" data-filter="payment">Payments</button>
                 </div>
-                <div class="col-md-6 mb-4">
-                    <div class="testimonial-card">
-                        <div class="stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <p>"Professional, reliable, and incredibly knowledgeable. Silas built our payment system with seamless Flutterwave integration. Highly recommended!"</p>
-                        <div class="testimonial-author">- Belleful Founder</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="py-5 bg-light">
-        <div class="container">
-            <h2 class="section-title text-center">Frequently Asked Questions</h2>
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>What technologies do you specialize in?</span>
-                            <i class="fas fa-chevron-down faq-icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            I specialize in Node.js, Express, MongoDB, and other modern backend technologies. I also have experience with Python, database design, and deployment on platforms like Render and Netlify.
-                        </div>
+                <article class="featured-project reveal" data-category="backend">
+                    <div class="project-media"><img src="asset/middleman.png" alt="Middleman digital agreement platform homepage"></div>
+                    <div class="project-content">
+                        <div class="project-meta">Founder · Lead Backend Engineer</div>
+                        <h3>Middleman</h3>
+                        <p>A neutral third-party platform for creating, approving, storing, and managing digitally structured agreements that are verifiable and retrievable.</p>
+                        <details class="project-details">
+                            <summary>View project case study</summary>
+                            <div class="detail-grid">
+                                <div><strong>Problem</strong>Parties need a clearer and more verifiable way to manage structured digital agreements.</div>
+                                <div><strong>Solution</strong>I helped shape the product and led backend implementation for the platform.</div>
+                                <div><strong>Responsibilities</strong>Startup vision, technical direction, backend architecture, API development, and engineering ownership.</div>
+                                <div><strong>Technology</strong>Node.js, Express, MongoDB, REST APIs, and third-party integrations.</div>
+                            </div>
+                        </details>
+                        <div class="project-actions"><a class="btn btn-primary" href="https://middleman-fe1a23.miinify.com" target="_blank" rel="noopener noreferrer">Explore Middleman <i class="fas fa-arrow-up-right-from-square"></i></a></div>
                     </div>
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>What is your typical project timeline?</span>
-                            <i class="fas fa-chevron-down faq-icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            Project timelines vary depending on complexity. A simple API might take 2-3 weeks, while a full-stack application could take 2-3 months. I'll provide a detailed estimate after understanding your requirements.
-                        </div>
+                </article>
+
+                <article class="featured-project reverse reveal" data-category="ecommerce backend">
+                    <div class="project-media"><img src="asset/CV-GADGETS.png" alt="CV Gadgets laptop and mobile device storefront"></div>
+                    <div class="project-content">
+                        <div class="project-meta">Independent full product build</div>
+                        <h3>CV-GADGETS</h3>
+                        <p>An independently developed gadget storefront presenting products through a structured, browsable interface for phones, laptops, tablets, chargers, and accessories.</p>
+                        <details class="project-details">
+                            <summary>View project case study</summary>
+                            <div class="detail-grid">
+                                <div><strong>Ownership</strong>I built and implemented the full project, taking responsibility for technical delivery.</div>
+                                <div><strong>Focus</strong>Product presentation, structured browsing, WhatsApp and cart actions, and a responsive storefront experience.</div>
+                                <div><strong>Responsibilities</strong>Frontend implementation, product interaction, layout, and end-to-end project development.</div>
+                                <div><strong>Technology</strong>Based on the implementation in this portfolio: HTML, CSS, JavaScript, and responsive web development.</div>
+                            </div>
+                        </details>
+                        <div class="project-actions"><a class="btn btn-secondary" href="asset/CV-GADGETS.png" target="_blank" rel="noopener noreferrer">View Project Image <i class="fas fa-arrow-up-right-from-square"></i></a></div>
                     </div>
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Do you provide ongoing support and maintenance?</span>
-                            <i class="fas fa-chevron-down faq-icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            Yes! I offer ongoing support, maintenance, and updates for all projects. I can help with bug fixes, new features, and optimizations to keep your application running smoothly.
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>How do you handle payment and project agreements?</span>
-                            <i class="fas fa-chevron-down faq-icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            I typically work with milestones and provide invoices for each phase. Payment terms are negotiable, and I always ensure a clear agreement before starting work. We can discuss rates and payment options directly.
-                        </div>
-                    </div>
+                </article>
+
+                <div class="project-grid">
+                    <article class="project-card reveal" data-category="backend ecommerce"><img src="asset/kynda.png" alt="Kynda educational platform"><div class="project-card-body"><div class="project-meta">Education</div><h3>Kynda</h3><p>Collaborated on the student onboarding flow and dashboard experience for an educational platform.</p><a class="btn btn-secondary" href="https://kynda.vercel.app" target="_blank" rel="noopener noreferrer">View project</a></div></article>
+                    <article class="project-card reveal" data-category="payment backend ecommerce"><img src="asset/silasrentals.png" alt="Silas Car Rentals"><div class="project-card-body"><div class="project-meta">Car rental · Payments</div><h3>Silas Car Rentals</h3><p>Full-stack rental website with demo payment integration using Flutterwave.</p><a class="btn btn-secondary" href="https://silascarrentals.netlify.app" target="_blank" rel="noopener noreferrer">View project</a></div></article>
+                    <article class="project-card reveal" data-category="backend"><img src="asset/silasschool.png" alt="Bethel College"><div class="project-card-body"><div class="project-meta">School systems</div><h3>Bethel College</h3><p>An ongoing full-stack school management API project for administrative data workflows.</p><a class="btn btn-secondary" href="https://bethelcollege.netlify.app" target="_blank" rel="noopener noreferrer">View project</a></div></article>
+                    <article class="project-card reveal" data-category="payment backend"><img src="asset/userpay.png" alt="UserPay"><div class="project-card-body"><div class="project-meta">Digital wallet</div><h3>UserPay</h3><p>Username-based digital wallet concept for simplifying money transfers.</p><a class="btn btn-secondary" href="https://userpay.netlify.app" target="_blank" rel="noopener noreferrer">View project</a></div></article>
+                    <article class="project-card reveal" data-category="payment ecommerce"><img src="asset/bellefful.png" alt="Belleful"><div class="project-card-body"><div class="project-meta">Food ordering</div><h3>Belleful</h3><p>Food ordering platform with payment integration and a streamlined ordering experience.</p><a class="btn btn-secondary" href="https://bellefulchop.netlify.app" target="_blank" rel="noopener noreferrer">View project</a></div></article>
+                    <article class="project-card reveal" data-category="payment backend ecommerce"><img src="asset/book me event.png" alt="BookMe Event"><div class="project-card-body"><div class="project-meta">Event booking</div><h3>BookMe Event</h3><p>Event booking experience backed by MongoDB-style data management and payment workflows.</p><a class="btn btn-secondary" href="https://bookmeevent.netlify.app" target="_blank" rel="noopener noreferrer">View project</a></div></article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Certificates Section -->
-    <section id="certificates" class="py-5">
-        <div class="container">
-            <h2 class="section-title text-center">Certifications & Achievements</h2>
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="certificate-card">
-                        <div class="certificate-icon"><i class="fas fa-certificate"></i></div>
-                        <h5>Full Stack Web Development</h5>
-                        <p>Comprehensive training in frontend and backend development</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="certificate-card">
-                        <div class="certificate-icon"><i class="fas fa-trophy"></i></div>
-                        <h5>API Development Expert</h5>
-                        <p>Specialized certification in RESTful API design and development</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="certificate-card">
-                        <div class="certificate-icon"><i class="fas fa-database"></i></div>
-                        <h5>Database Optimization</h5>
-                        <p>Advanced training in database design and query optimization</p>
-                    </div>
+        <section class="section section-alt" id="experience">
+            <div class="container experience-layout">
+                <div class="reveal"><div class="eyebrow">Experience</div><h2>Building, leading, and taking ownership.</h2></div>
+                <div class="timeline reveal">
+                    <article class="timeline-item"><h3>Startup Founder · Middleman</h3><p>Helped shape the product vision and take responsibility for moving the idea toward an implemented digital product.</p></article>
+                    <article class="timeline-item"><h3>Lead Backend Engineer · Middleman</h3><p>Led backend engineering work, technical implementation, API development, and backend direction.</p></article>
+                    <article class="timeline-item"><h3>Independent Product Builder · CV-GADGETS</h3><p>Owned implementation of the complete project, from product interface development through technical delivery.</p></article>
+                    <article class="timeline-item"><h3>Backend & Full-stack Developer</h3><p>Developed APIs and complete applications using Node.js, Express, MongoDB, JavaScript, and third-party integrations.</p></article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA Section Before Contact -->
-    <div class="container">
-        <div class="cta-section">
-            <h3>Ready to Work Together?</h3>
-            <p>Let's collaborate to bring your backend development ideas to life</p>
-            <a href="#contact" class="btn btn-light btn-lg">Get Started</a>
-            <a href="https://wa.me/+2348107586167" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-lg"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
-        </div>
-    </div>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-5">
-        <div class="container">
-            <h2 class="section-title text-center">Get In Touch</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="text-center">
-                        <p class="lead">I'm always open to discussing new opportunities and collaborations. <br>Feel free to reach out!</p>
-                        <div class="contact-links d-flex justify-content-center flex-wrap">
-                            <a href="https://www.linkedin.com/in/silas-onyekachi-572a4a179" target="_blank" rel="noopener noreferrer" class="me-3 mb-2" aria-label="Connect on LinkedIn">
-                                <i class="fab fa-linkedin fa-2x" aria-hidden="true"></i> LinkedIn
-                            </a>
-                            <a href="https://wa.me/+2348107586167" target="_blank" rel="noopener noreferrer" class="me-3 mb-2" aria-label="Message on WhatsApp">
-                                <i class="fab fa-whatsapp fa-2x" aria-hidden="true"></i> WhatsApp: +234 810 758 6167
-                            </a>
-                            <a href="mailto:silasonyekachi15@gmail.com" class="me-3 mb-2" aria-label="Send Email">
-                                <i class="fas fa-envelope fa-2x" aria-hidden="true"></i> Email: silasonyekachi15@gmail.com
-                            </a>
-                            <a href="https://github.com/Silas-Nmenme" target="_blank" rel="noopener noreferrer" class="mb-2" aria-label="View GitHub Profile">
-                                <i class="fab fa-github fa-2x" aria-hidden="true"></i> GitHub
-                            </a>
-                        </div>
+        <section class="section" id="contact">
+            <div class="container contact-layout">
+                <div class="reveal">
+                    <div class="eyebrow">Contact</div>
+                    <h2>Have a product to build or a problem to solve?</h2>
+                    <p style="color:var(--muted)">I'm open to software engineering roles, product collaborations, and technical partnerships.</p>
+                    <div class="contact-list">
+                        <a href="mailto:silasonyekachi15@gmail.com"><i class="fas fa-envelope"></i><span>silasonyekachi15@gmail.com</span></a>
+                        <a href="https://github.com/Silas-Nmenme" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span>GitHub / Silas-Nmenme</span></a>
+                        <a href="https://www.linkedin.com/in/silas-onyekachi-572a4a179" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+                        <a href="https://wa.me/2348107586167" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
                     </div>
                 </div>
+                <form class="contact-form reveal" id="contactForm">
+                    <div class="form-grid">
+                        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+                        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+                    </div>
+                    <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required></div>
+                    <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+                    <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i> Send via Email</button>
+                    <div class="form-status" id="formStatus" role="status"></div>
+                </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+    <footer><div class="container footer-inner"><span>&copy; <span id="year"></span> Silas Onyekachi Nmenme</span><a href="https://github.com/Silas-Nmenme" target="_blank" rel="noopener noreferrer" style="text-decoration:none">GitHub <i class="fas fa-arrow-up-right-from-square"></i></a></div></footer>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-    <!-- Footer -->
-    <footer class="text-center py-3">
-        <div class="container">
-            <p class="mb-0">&copy; 2026 Silas Onyekachi. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // ============ DARK MODE TOGGLE ============
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-
-        // Check for saved theme preference or default to 'light'
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        if (currentTheme === 'dark') {
-            document.body.classList.add('dark-mode');
-            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-            themeToggle.title = 'Switch to Light Mode';
-        } else {
-            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-            themeToggle.title = 'Switch to Dark Mode';
-        }
-
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-            localStorage.setItem('theme', theme);
-
-            if (theme === 'dark') {
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                themeToggle.title = 'Switch to Light Mode';
-            } else {
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                themeToggle.title = 'Switch to Dark Mode';
-            }
-        });
-
-        // ============ BACK TO TOP BUTTON ============
-        const backToTop = document.getElementById('backToTop');
-        
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTop.style.display = 'flex';
-            } else {
-                backToTop.style.display = 'none';
-            }
-        });
-
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        // ============ STATISTICS COUNTER ANIMATION ============
-        function animateCounter() {
-            const stats = document.querySelectorAll('.stat-number');
-            
-            stats.forEach(stat => {
-                const target = parseInt(stat.dataset.target);
-                let count = 0;
-                const increment = target / 50;
-                
-                const updateCount = () => {
-                    if (count < target) {
-                        count += increment;
-                        stat.textContent = Math.floor(count);
-                        setTimeout(updateCount, 30);
-                    } else {
-                        stat.textContent = target;
-                    }
-                };
-                
-                updateCount();
-            });
-        }
-
-        // Trigger counter animation when stats section is in view
-        const statsSection = document.getElementById('stats');
-        if (statsSection) {
-            const statsObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        animateCounter();
-                        statsObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.3 });
-            
-            statsObserver.observe(statsSection);
-        }
-
-        // ============ FAQ ACCORDION ============
-        const faqItems = document.querySelectorAll('.faq-item');
-        
-        faqItems.forEach(item => {
-            const question = item.querySelector('.faq-question');
-            question.addEventListener('click', () => {
-                // Close other open items
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item && otherItem.classList.contains('active')) {
-                        otherItem.classList.remove('active');
-                    }
-                });
-                // Toggle current item
-                item.classList.toggle('active');
-            });
-        });
-
-        // ============ PROJECT FILTER ============
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectItems = document.querySelectorAll('.project-item');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Update active button
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filterValue = btn.dataset.filter;
-
-                // Filter projects
-                projectItems.forEach(item => {
-                    if (filterValue === 'all') {
-                        item.style.display = 'block';
-                        item.style.animation = 'fadeInUp 0.6s ease';
-                    } else {
-                        if (item.dataset.category.includes(filterValue)) {
-                            item.style.display = 'block';
-                            item.style.animation = 'fadeInUp 0.6s ease';
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    }
-                });
-            });
-        });
-
-        // ============ SMOOTH SCROLLING ============
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // ============ SCROLL-BASED ANIMATIONS ============
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = entry.target.dataset.animation || 'fadeInUp 0.6s ease forwards';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('section').forEach(section => {
-            section.style.opacity = '0';
-            observer.observe(section);
-        });
-
-        // ============ HERO TEXT ANIMATION ============
-        window.addEventListener('load', () => {
-            const heroTitle = document.querySelector('.hero h1');
-            const heroSubtitle = document.querySelector('.hero h3');
-            const heroParagraph = document.querySelector('.hero p');
-
-            if (heroTitle) {
-                heroTitle.style.animation = 'slideInRight 0.8s ease 0.3s backwards';
-            }
-            if (heroSubtitle) {
-                heroSubtitle.style.animation = 'slideInRight 0.8s ease 0.5s backwards';
-            }
-            if (heroParagraph) {
-                heroParagraph.style.animation = 'slideInRight 0.8s ease 0.7s backwards';
-            }
-        });
-
-        // ============ PARALLAX EFFECT ============
-        document.addEventListener('mousemove', (e) => {
-            const profileImg = document.querySelector('.profile-img');
-            if (profileImg && window.innerWidth > 768) {
-                const x = (e.clientX / window.innerWidth - 0.5) * 10;
-                const y = (e.clientY / window.innerHeight - 0.5) * 10;
-                profileImg.style.transform = `rotateX(${y}deg) rotateY(${x}deg) scale(1.05)`;
-                profileImg.style.transition = 'transform 0.1s ease';
-            }
-        });
-
-        document.addEventListener('mouseleave', () => {
-            const profileImg = document.querySelector('.profile-img');
-            if (profileImg) {
-                profileImg.style.transform = 'rotateX(0) rotateY(0) scale(1)';
-                profileImg.style.transition = 'transform 0.3s ease';
-            }
-        });
-
-        // ============ NAVBAR SCROLL EFFECT ============
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.boxShadow = '0 4px 15px rgba(20, 101, 221, 0.3)';
-            } else {
-                navbar.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-            }
-        });
-
-        // ============ RIPPLE EFFECT ON BUTTONS ============
-        document.querySelectorAll('.btn').forEach(button => {
-            button.addEventListener('click', function (e) {
-                const ripple = document.createElement('span');
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                ripple.classList.add('ripple');
-                this.appendChild(ripple);
-
-                setTimeout(() => ripple.remove(), 600);
-            });
-        });
-
-        // ============ STAGGERED ANIMATION FOR CONTACT LINKS ============
-        const contactLinks = document.querySelectorAll('.contact-links a');
-        contactLinks.forEach((link, index) => {
-            link.style.animation = `fadeInUp 0.6s ease ${0.8 + index * 0.1}s backwards`;
-        });
-    </script>
+    <script src="script.js" defer></script>
 </body>
 </html>
